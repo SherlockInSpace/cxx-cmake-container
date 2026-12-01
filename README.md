@@ -21,9 +21,10 @@ Canonical.
 All three have GCC, Clang, CMake, Ninja, ccache, OpenSSL, GoogleTest, Google
 Benchmark, spdlog, the Tracy client library and `tracy-capture`, clang-tidy,
 clang-format, Doxygen with doxygen-awesome-css, gcovr, and pytest and ruff
-for the app template's Python tests. They also have the library template's
-latest release, `util`, installed under `/usr/local` for the app template to
-find.
+for the app template's Python tests. They also have `util` 0.3.0 installed
+under `/usr/local` for the app template's example to find. It is the library
+template's last release that was its example: later library releases are the
+template's placeholder, and newer examples are commits on its `example` branch.
 `/etc/cxx-cmake-container/versions.txt` lists the base image digest, the
 snapshot ID and every installed package.
 
@@ -189,8 +190,9 @@ table above when a row changes.
 - **spdlog.** Change `SPDLOG_VERSION` and the SHA-256 of its tag's tarball.
 - **ruff.** Change `RUFF_VERSION` and, for both architectures, the wheel URL
   and SHA-256 from <https://pypi.org/project/ruff/#files>.
-- **util.** After a cxx-cmake-library release, change `UTIL_VERSION` and the
-  SHA-256 of its tag's tarball, and `UTIL` in `expected-versions.env`.
+- **util.** Not after a cxx-cmake-library release: those are the template's
+  placeholder. Newer examples are commits on the library's `example` branch,
+  so moving past 0.3.0 means building one of those instead of a tag.
 - **Tracy.** Change `TRACY_VERSION` and the SHA-256 of its tag's tarball
   together with meta-cxx-cmake's `tracy` recipe and cxx-cmake-app's
   `ENABLE_TRACY` version. `tracy-capture` only talks to a client of the same

@@ -373,10 +373,10 @@ rm -f /tmp/ruff.whl
 test "$(ruff --version)" = "ruff ${RUFF_VERSION}"
 EOF
 
-# util, the library template's latest release, so the app template finds it
-# with find_package and needs no checkout of the library. Built shared, its
-# default, from the tag's tarball checked against its SHA-256. A bump changes
-# UTIL_VERSION and the hash.
+# util 0.3.0, the library template's last release that was its example, so the
+# app template's example finds it with find_package and needs no checkout of
+# the library. Built shared, its default, from the tag's tarball checked against
+# its SHA-256. Newer examples are commits on the library's example branch.
 ARG UTIL_VERSION=0.3.0
 
 RUN <<'EOF'
